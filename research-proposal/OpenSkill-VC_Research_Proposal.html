@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenSkill-VC: Research Proposal</title>
+  <style>
+    /* =========================================================================
+       OpenSkill-VC Academic Research Proposal (Editable Standalone HTML + Print CSS)
+       Target format: 6-7 A4 pages suitable for supervisor review & thesis proposal.
+       Edit text directly in any HTML/code editor; export PDF via Chrome Print.
+       ========================================================================= */
+    @page {
+      size: A4 portrait;
+      margin: 16.5mm 17mm 17.5mm 17mm;
+      @top-right {
+        content: "OpenSkill-VC | Research & AI4DPI Track 5 Proposal";
+        font-family: "Liberation Sans", "Helvetica Neue", Arial, sans-serif;
+        font-size: 8pt;
+        color: #64748b;
+      }
+      @bottom-left {
+        content: "Department of CSE, Kishoreganj University (KiU)";
+        font-family: "Liberation Sans", "Helvetica Neue", Arial, sans-serif;
+        font-size: 8pt;
+        color: #64748b;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: "Liberation Sans", "Helvetica Neue", Arial, sans-serif;
+        font-size: 8pt;
+        color: #64748b;
+      }
+    }
+
+    @page :first {
+      @top-right { content: normal; }
+    }
+
+    :root {
+      --ink: #1e293b;
+      --muted: #475569;
+      --navy: #0f2942;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --slate-bg: #f8fafc;
+      --border: #cbd5e1;
+      --amber-bg: #fffbeb;
+      --amber-border: #d97706;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      color: var(--ink);
+      background: #ffffff;
+      font-family: "Liberation Serif", Georgia, "Times New Roman", serif;
+      font-size: 9.85pt;
+      line-height: 1.44;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .container {
+      max-width: 174mm;
+      margin: 0 auto;
+    }
+
+    /* Screen preview wrapper */
+    @media screen {
+      body { background: #e2e8f0; padding: 24px 0; }
+      .container {
+        background: #ffffff;
+        padding: 18mm;
+        box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+        border-radius: 4px;
+      }
+    }
+
+    /* Header & Title Block */
+    .doc-tag {
+      font-family: "Liberation Sans", Arial, sans-serif;
+      font-size: 8.2pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    h1.paper-title {
+      font-family: "Liberation Sans", Arial, sans-serif;
+      font-size: 16.5pt;
+      line-height: 1.25;
+      color: var(--navy);
+      margin: 0 0 10px 0;
+      font-weight: 700;
+    }
+
+    .authors-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 18px;
+      border-top: 2px solid var(--navy);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 0;
+      margin-bottom: 12px;
+      font-family: "Liberation Sans", Arial, sans-serif;
+      font-size: 8.7pt;
+      line-height: 1.38;
+    }
+
+    .authors-grid strong { color: var(--navy); }
+    .authors-grid .meta-note { color: var(--muted); font-size: 8.2pt; }
+
+    /* Abstract Box */
+    .abstract-box {
+      background: var(--slate-bg);
+      border-left: 3.5px solid var(--navy);
+      padding: 10px 13px;
+      margin-bottom: 14px;
+      font-size: 9.6pt;
+    }
+
+    .abstract-box .abstract-label {
+      font-family: "Liberation Sans", Arial, sans-serif;
+      font-weight: 700;
+      font-size: 9pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .keywords {
+      font-family: "Liberation Sans", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Section Headings */
+    h2 {
+      font-family: "Liberation Sans", Arial, sans-serif;
+      font-size: 11.8pt;
+      font-weight: 700;
+      color: var(--navy);
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 3px;
+      margin: 15px 0 7px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-family: "Liberation Sans", Arial, sans-serif;
+      font-size: 10.2pt;
+      font-weight: 700;
+      color: var(--teal);
+      margin: 10px 0 4px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    p { margin: 0 0 7px 0; text-align: justify; }
+
+    ul, ol {
+      margin: 4px 0 8px 0;
+      padding-left: 18px;
+    }
+
+    li { margin-bottom: 3.5px; }
+
+    /* Callout boxes */
+    .callout {
+      background: var(--teal-soft);
+      border: 1px solid #99f6e4;
+      border-left: 3.5px solid var(--teal);
+      padding: 8px 11px;
+      margin: 9px 0;
+      font-size: 9.3pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .callout.warn {
+      background: var(--amber-bg);
+      border-color: #fde68a;
+      border-left-color: var(--amber-border);
+    }
+
+    .callout strong { color: var(--navy); }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 11px 0;
+      font-family: "Liberation Sans", Arial, sans-serif;
+      font-size: 8.3pt;
+      line-height: 1.35;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    th {
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 700;
+      text-align: left;
+      padding: 5.5px 7px;
+      border: 1px solid var(--navy);
+    }
+
+    td {
+      padding: 5px 7px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td { background: #f8fafc; }
+    tr.highlight-row td { background: #ecfeff; font-weight: 600; }
+
+    /* Figures */
+    figure {
+      margin: 10px 0 12px 0;
+      padding: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    figcaption {
+      font-family: "Liberation Sans", Arial, sans-serif;
+      font-size: 8.4pt;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.35;
+    }
+
+    figcaption strong { color: var(--navy); }
+
+    /* References */
+    .refs {
+      font-size: 8.0pt;
+      line-height: 1.32;
+      padding-left: 18px;
+    }
+
+    .refs li {
+      margin-bottom: 2.5px;
+      text-align: left;
+      word-break: break-word;
+    }
+
+    .refs code {
+      font-size: 7.8pt;
+    }
+
+    code {
+      font-family: "Liberation Mono", Consolas, monospace;
+      font-size: 8.6pt;
+      background: #f1f5f9;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ==================== TITLE BLOCK ==================== -->
+    <div class="doc-tag">Research &amp; Grant Proposal | AI4DPI Track 5 (Wallets &amp; Verifiable Credentials)</div>
+    <h1 class="paper-title">
+      OpenSkill-VC: Open-Source Verifiable Skill Credentials and a Permissioned Blockchain Trust Registry for Bangladeshi Migrant Workers
+    </h1>
+
+    <div class="authors-grid">
+      <div>
+        <strong>Proposed Lead Author &amp; Technical Lead:</strong> Md. Sarafat Hossain<br />
+        <span class="meta-note">B.Sc. CSE Student (Ranked 1st in Dept., Expected Jul 2027), Kishoreganj University (KiU)</span><br />
+        <span class="meta-note">GitHub: Sarafat49</span>
+      </div>
+      <div>
+        <strong>Proposed Supervisor &amp; Principal Investigator (PI):</strong> Dr. Md. Biplob Hossain<br />
+        <span class="meta-note">Assistant Professor, Dept. of CSE, KiU (PhD, Okayama Univ., Japan, 2025)</span><br />
+        <span class="meta-note">Target Program: AI4DPI University Research Partnerships (AIT / Gates Foundation)</span>
+      </div>
+    </div>
+
+    <!-- ==================== ABSTRACT ==================== -->
+    <div class="abstract-box">
+      <div class="abstract-label">Abstract</div>
+      <p style="margin-bottom: 4px;">
+        Millions of Bangladeshi migrant workers depend on technical training and skill certification to secure fair overseas employment, yet credential verification remains fragmented across siloed, web-only registries operated by the Bureau of Manpower, Employment and Training (BMET / Ami Probashi), the National Skills Development Authority (NSDA), the Bangladesh Technical Education Board (BTEB), and bilateral testing pipelines such as Saudi Takamol. Because current portals rely on online CAPTCHA lookups and lack portable cryptographic proofs, rural migrants remain exposed to unregulated recruitment brokers, forged certificates, and overseas connectivity barriers.
+      </p>
+      <p style="margin-bottom: 0;">
+        This proposal presents <strong>OpenSkill-VC</strong>, an open-source (Apache 2.0 / MIT) W3C Verifiable Credentials (VC) architecture built on <strong>MOSIP Inji</strong> (Certify, Wallet, Verify) and anchored to a <strong>permissioned blockchain Trust Registry</strong>. Following a strict privacy-by-design model ("centralized trust governance with decentralized credential custody"), zero personal identifiable information (PII) or biometric data is written on-chain; the ledger stores only authorized institutional Decentralized Identifiers (DIDs), Elliptic Curve Cryptography (ECC) public keys, and compact revocation lists, while supporting selective disclosure (SD-JWT / zk-SNARK proofs) and offline QR verification via smartphone wallets or printed tamper-evident cards. Aligned directly with the Government of Bangladesh's FY 2026-27 <em>Smart Skill Bank</em> initiative (June 2026) and the ECNEC-approved <em>BRIDGE</em> citizen wallet program (December 2026), OpenSkill-VC will be piloted with aspiring and returning migrant trainees in Kishoreganj District (ranked 6th nationally in overseas worker outflow) over a 24-month execution and capacity-building roadmap.
+      </p>
+      <div class="keywords">
+        <strong>Keywords:</strong> Digital Public Infrastructure (DPI), Verifiable Credentials, MOSIP Inji, Permissioned Blockchain, Trust Registry, Offline QR Verification, Migrant Workers, Bangladesh.
+      </div>
+    </div>
+
+    <!-- ==================== 1. INTRODUCTION ==================== -->
+    <h2>1. Introduction and Problem Context</h2>
+    <p>
+      Bangladesh's Digital Public Infrastructure (DPI) has achieved near-universal foundational coverage: the National Identity (NID) registry covers over 95% of adults, supported by the Porichoy verification gateway and approximately 9,000 Digital Centres nationwide [1]. However, empirical assessment by SANEM and the Global Development Network (GDN, 2024-25) demonstrates that operational DPI adoption remains significantly lower among rural, low-income, and female populations due to low digital literacy, fragmented agency databases, and cybersecurity concerns [1].
+    </p>
+    <p>
+      This fragmentation creates acute real-world harm in Bangladesh's overseas labor migration sector. According to BMET statistics analyzed by the Refugee and Migratory Movements Research Unit (RMMRU), <strong>Kishoreganj District ranked 6th nationwide</strong> in 2023 with <strong>44,292 departing migrant workers</strong> (3.39% of Bangladesh's total outflow) [2]. Simultaneously, Bangladesh Bureau of Statistics (BBS) poverty mapping reported in December 2026 places Kishoreganj among the <strong>10 highest-poverty districts in Bangladesh</strong> (27%-54% poverty range across the top ten), despite receiving roughly <strong>USD 465 million</strong> in FY 2025-26 remittances [3]. Recent field reporting highlights how Kishoreganj migrant workers remain vulnerable to unlicensed sub-agents, recruitment scams, and forged skill or clearance documents [4, 5].
+    </p>
+    <p>
+      Our verification of Bangladesh's current digital migration ecosystem reveals three structural gaps:
+    </p>
+    <ol>
+      <li><strong>Siloed Online Portals:</strong> BMET and <em>Ami Probashi</em> issue QR-coded emigration clearance cards and Pre-Departure Orientation (PDO) certificates verifiable via passport number and CAPTCHA on <code>amiprobashi.com</code> [6], while NSDA runs the National Skills Portal [7], BTEB exposes a CBT lookup list [8], and BMET Technical Training Centres (TTCs) run Saudi Arabia's bilateral Takamol SVP test pipeline [9]. Foreign employers in non-Takamol corridors or rural verification desks cannot verify all issuer claims through one unified cryptographic trust anchor.</li>
+      <li><strong>Absence of Offline Cryptographic Portability:</strong> Existing lookup mechanisms fail when internet connectivity is absent, portals block automated checks behind CAPTCHAs, or migrant workers lack personal smartphones (or face device restriction at destination workplaces [10]).</li>
+      <li><strong>Interoperability Readiness for National Initiatives (2026-2031):</strong> In June 2026, the FY 2026-27 national budget announced a comprehensive Skill Verification Programme backed by a <em>Smart Skill Bank</em> database and <em>Probashi Card</em> to issue "internationally recognised digital certificates" [11, 12]. On 8 December 2026, ECNEC approved the 5-year <strong>BRIDGE</strong> ("One Citizen, One ID, Single Wallet") project (Tk 9,193 crore, Jan 2027-Dec 2031) under the Bangladesh Computer Council (BCC) to unify citizen certificates and licences in a single digital wallet [13, 14]. Yet neither initiative currently has an open-source, tested W3C Verifiable Credential layer tailored for rural TTC skill issuance.</li>
+    </ol>
+
+    <!-- ==================== 2. OBJECTIVES & RQs ==================== -->
+    <h2>2. Research Objectives and Research Questions</h2>
+    <p>
+      The overarching objective of <strong>OpenSkill-VC</strong> is to design, implement, formally evaluate, and openly release a vendor-neutral W3C Verifiable Credentials and permissioned blockchain Trust Registry prototype that enables tamper-evident, privacy-preserving, offline-verifiable migrant skill credentials compatible with MOSIP Inji and future integration into Bangladesh's BRIDGE citizen wallet. Specifically, the research answers four focused Research Questions (RQs):
+    </p>
+    <ul>
+      <li><strong>RQ1 (Interoperable Trust Governance):</strong> How can a single permissioned blockchain Trust Registry safely unify public-key resolution and credential revocation across heterogeneous statutory issuers (BMET TTCs, NSDA, BTEB) while keeping 100% of personal worker data off-chain?</li>
+      <li><strong>RQ2 (Offline and Low-Literacy Inclusion):</strong> What cryptographic credential encoding and Bangla-first digital-plus-paper QR design enables sub-2-second offline verification without internet access or personal smartphones for rural migrant trainees?</li>
+      <li><strong>RQ3 (Privacy and Selective Disclosure):</strong> How effectively can variable-length ECC signatures and zero-knowledge selective disclosure mechanisms (building on SD-JWT / zk-SNARK primitives) prevent correlation attacks and exposure of sensitive attributes (e.g., full NID or passport numbers) during employer verification?</li>
+      <li><strong>RQ4 (Field Feasibility and Institutional Adoption):</strong> What usability, security, and operational trade-offs emerge when deploying OpenSkill-VC in a controlled field pilot with Kishoreganj TTC trainees, local government officials, and prospective employers?</li>
+    </ul>
+
+    <!-- ==================== 3. RELATED WORK ==================== -->
+    <h2>3. Related Work, Overlap Analysis, and Supervisor Alignment</h2>
+    <p>
+      To avoid duplicating existing work, we systematically audited Bangladeshi government portals, open-source DPI platforms (MOSIP/Inji), academic literature, and university prototypes (Table 1). While three Bangladeshi academic prototypes address <em>university degree</em> verification using public Ethereum and IPFS (notably <em>ShikkhaChain</em> [15], <em>Verifi-Chain</em> [16], and Daffodil International University's 2018 a2i-supported blockchain certificate app [17]), none address <strong>migrant worker skill credentials</strong>, none use <strong>MOSIP Inji / W3C VCs</strong>, and all defer permissioned trust registries, offline QR checks, and zero-knowledge privacy to future work. Globally, IIIT-Bangalore successfully issued verifiable student transcripts via MOSIP Inji Certify and Verify without replacing legacy university databases [18], offering a practical adoption pattern that OpenSkill-VC adapts for Bangladesh's migration skill sector.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 19%;">System / Study</th>
+          <th style="width: 16%;">Target Domain</th>
+          <th style="width: 17%;">Trust Architecture</th>
+          <th style="width: 13%;">W3C VC / Inji</th>
+          <th style="width: 12%;">Offline QR &amp; Paper</th>
+          <th style="width: 23%;">Key Limitation / Research Gap</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>BMET / Ami Probashi</strong> [6]</td>
+          <td>BD Migration clearance &amp; PDO</td>
+          <td>Centralized DB + web portal</td>
+          <td>No (proprietary PDF/QR)</td>
+          <td>Partial (server lookup)</td>
+          <td>Requires internet + CAPTCHA lookup; does not unify NSDA/BTEB trade skills.</td>
+        </tr>
+        <tr>
+          <td><strong>NSDA / BTEB Portals</strong> [7, 8]</td>
+          <td>BD National skills &amp; CBT</td>
+          <td>Centralized agency web portals</td>
+          <td>No</td>
+          <td>No</td>
+          <td>Siloed registries; no portable wallet credential for foreign employers.</td>
+        </tr>
+        <tr>
+          <td><strong>Takamol / Saudi SVP</strong> [9]</td>
+          <td>Bilateral Saudi trade testing</td>
+          <td>Bilateral API to visa pipeline</td>
+          <td>No</td>
+          <td>No</td>
+          <td>Single-destination corridor; locked to bilateral embassy workflow.</td>
+        </tr>
+        <tr>
+          <td><strong>DIU Blockchain App (2018)</strong> [17]</td>
+          <td>University degrees (DIU/a2i)</td>
+          <td>Blockchain hashing</td>
+          <td>No</td>
+          <td>No</td>
+          <td>Academic certificates only; legacy architecture not open-source VC.</td>
+        </tr>
+        <tr>
+          <td><strong>ShikkhaChain (2025)</strong> [15]</td>
+          <td>BD university transcripts</td>
+          <td>Ethereum + IPFS + MetaMask</td>
+          <td>No (ERC/IPFS DApp)</td>
+          <td>Deferred</td>
+          <td>Requires crypto wallets/gas; explicitly defers ZKP, offline QR &amp; govt DB integration.</td>
+        </tr>
+        <tr>
+          <td><strong>IIIT-B Inji Pilot (2025)</strong> [18]</td>
+          <td>University academic records</td>
+          <td>MOSIP Inji Certify &amp; Verify</td>
+          <td>Yes (Open-source)</td>
+          <td>Yes (Inji QR)</td>
+          <td>Single-university issuer; lacks multi-agency permissioned Trust Registry for migrants.</td>
+        </tr>
+        <tr class="highlight-row">
+          <td><strong>OpenSkill-VC (Proposed)</strong></td>
+          <td><strong>BD migrant worker skill VCs</strong></td>
+          <td><strong>Permissioned Blockchain Trust Registry + Off-chain VCs</strong></td>
+          <td><strong>Yes (MOSIP Inji + W3C VC)</strong></td>
+          <td><strong>Yes (Digital + Printed QR)</strong></td>
+          <td><strong>Directly closes multi-issuer trust, offline verification, ZKP privacy &amp; BRIDGE readiness gaps.</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Direct Alignment with Supervisor Research Domain (Dr. Md. Biplob Hossain):</strong> Unlike biometric facial-liveness projects (which lie outside the PI's published track record), OpenSkill-VC builds directly upon Dr. Hossain's doctoral and peer-reviewed publications on <em>blockchain-based variable-length ECC key distribution</em> (Springer MobiSec 2024/2026), <em>smart-contract ECC authentication</em> (IEEE CANDARW 2023), and <em>zk-SNARKs combined with blockchain trust mechanisms</em> (Okayama University, 2025) [19]. This gives the research immediate mathematical rigor and publication continuity.
+    </div>
+
+    <!-- ==================== 4. PROPOSED ARCHITECTURE ==================== -->
+    <h2>4. Proposed System Architecture, Cryptographic Model, and Evaluation</h2>
+    <p>
+      OpenSkill-VC follows a four-layer hybrid architecture designed around the principle of <strong>centralized trust governance with decentralized credential custody</strong> (Figure 1). Personal credential payloads never touch the blockchain. Instead, the permissioned blockchain serves strictly as a tamper-evident, append-only <em>Trust Registry</em> recording: (i) accredited issuer identities (e.g., BMET TTCs, NSDA centers, BTEB), (ii) active ECC verification keys and key rotation epochs, and (iii) compact cryptographic revocation status accumulators (or bitstring status lists).
+    </p>
+
+    <!-- FIGURE 1 SVG -->
+    <figure>
+      <svg viewBox="0 0 760 325" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OpenSkill-VC Four-Layer Hybrid Architecture">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f2942"/>
+          </marker>
+          <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+          </marker>
+        </defs>
+
+        <!-- Background Grid Labels -->
+        <rect x="4" y="4" width="752" height="317" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+
+        <!-- Layer 1: Issuer Layer -->
+        <rect x="20" y="18" width="210" height="190" rx="6" fill="#ffffff" stroke="#0f2942" stroke-width="1.5"/>
+        <rect x="20" y="18" width="210" height="26" rx="6" fill="#0f2942"/>
+        <text x="125" y="35" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="11" font-weight="bold" fill="#ffffff">1. ISSUER LAYER (Off-Chain)</text>
+        <rect x="34" y="54" width="182" height="44" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+        <text x="125" y="72" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="10" font-weight="bold" fill="#0f2942">Authorized Skill Issuers</text>
+        <text x="125" y="87" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="9" fill="#334155">Kishoreganj TTC / BMET / NSDA</text>
+        <rect x="34" y="108" width="182" height="46" rx="4" fill="#ecfeff" stroke="#0f766e"/>
+        <text x="125" y="126" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="10" font-weight="bold" fill="#0f766e">MOSIP Inji Certify Adapter</text>
+        <text x="125" y="141" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="9" fill="#334155">CSV/MIS -&gt; W3C VC (ECC Signed)</text>
+        <rect x="34" y="164" width="182" height="34" rx="4" fill="#fffbeb" stroke="#d97706"/>
+        <text x="125" y="185" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="9" font-weight="bold" fill="#92400e">Legacy DBs Stay Intact (Excel/MIS)</text>
+
+        <!-- Layer 2: Holder Layer -->
+        <rect x="275" y="18" width="210" height="190" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+        <rect x="275" y="18" width="210" height="26" rx="6" fill="#0f766e"/>
+        <text x="380" y="35" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="11" font-weight="bold" fill="#ffffff">2. HOLDER CUSTODY (Migrant)</text>
+        <rect x="289" y="54" width="182" height="46" rx="4" fill="#f0fdfa" stroke="#0f766e"/>
+        <text x="380" y="72" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="10" font-weight="bold" fill="#0f766e">MOSIP Inji Wallet (Bangla UX)</text>
+        <text x="380" y="87" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="9" fill="#334155">Device-local VC Storage + Selective ZKP</text>
+        <rect x="289" y="110" width="182" height="46" rx="4" fill="#f1f5f9" stroke="#64748b"/>
+        <text x="380" y="128" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="10" font-weight="bold" fill="#0f2942">Printed QR Card Fallback</text>
+        <text x="380" y="143" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="9" fill="#334155">Pixel/CBOR Signed QR (No Phone Needed)</text>
+        <rect x="289" y="164" width="182" height="34" rx="4" fill="#eff6ff" stroke="#3b82f6"/>
+        <text x="380" y="185" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="9" font-weight="bold" fill="#1e40af">Future BRIDGE Wallet Compatible</text>
+
+        <!-- Layer 3: Verifier Layer -->
+        <rect x="530" y="18" width="210" height="190" rx="6" fill="#ffffff" stroke="#0f2942" stroke-width="1.5"/>
+        <rect x="530" y="18" width="210" height="26" rx="6" fill="#0f2942"/>
+        <text x="635" y="35" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="11" font-weight="bold" fill="#ffffff">3. VERIFIER LAYER (Global)</text>
+        <rect x="544" y="54" width="182" height="46" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+        <text x="635" y="72" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="10" font-weight="bold" fill="#0f2942">MOSIP Inji Verify (Offline/Online)</text>
+        <text x="635" y="87" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="9" fill="#334155">Foreign Employers, Embassies, DEMO</text>
+        <rect x="544" y="110" width="182" height="46" rx="4" fill="#ecfeff" stroke="#0f766e"/>
+        <text x="635" y="128" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="10" font-weight="bold" fill="#0f766e">Cached Key &amp; Status Verifier</text>
+        <text x="635" y="143" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="9" fill="#334155">Sub-2s Signature Check Without Internet</text>
+        <rect x="544" y="164" width="182" height="34" rx="4" fill="#f0fdf4" stroke="#16a34a"/>
+        <text x="635" y="185" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="9" font-weight="bold" fill="#166534">Zero CAPTCHA / Zero Broker Friction</text>
+
+        <!-- Layer 4: Blockchain Trust Registry (Bottom Spanning) -->
+        <rect x="20" y="238" width="720" height="68" rx="6" fill="#0f2942" stroke="#0f2942"/>
+        <text x="380" y="257" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="11" font-weight="bold" fill="#ffffff">4. PERMISSIONED BLOCKCHAIN TRUST REGISTRY (ZERO PII / ZERO BIOMETRICS ON-CHAIN)</text>
+        <rect x="38" y="266" width="210" height="28" rx="4" fill="#1e3a5f" stroke="#60a5fa"/>
+        <text x="143" y="284" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="9.5" fill="#e2e8f0">Authorized Issuer DIDs &amp; Metadata</text>
+        <rect x="275" y="266" width="210" height="28" rx="4" fill="#1e3a5f" stroke="#60a5fa"/>
+        <text x="380" y="284" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="9.5" fill="#e2e8f0">ECC Public Keys &amp; Rotation Logs</text>
+        <rect x="512" y="266" width="210" height="28" rx="4" fill="#1e3a5f" stroke="#60a5fa"/>
+        <text x="617" y="284" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="9.5" fill="#e2e8f0">Revocation Status Bitstrings / Hashes</text>
+
+        <!-- Flow Arrows -->
+        <line x1="230" y1="112" x2="273" y2="112" stroke="#0f2942" stroke-width="1.8" marker-end="url(#arrow)"/>
+        <text x="251" y="105" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="8.2" font-weight="bold" fill="#0f2942">Issue VC</text>
+
+        <line x1="485" y1="112" x2="528" y2="112" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+        <text x="506" y="105" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="8.2" font-weight="bold" fill="#0f766e">QR / VP</text>
+
+        <line x1="125" y1="208" x2="125" y2="236" stroke="#0f2942" stroke-width="1.6" marker-end="url(#arrow)"/>
+        <text x="133" y="226" text-anchor="start" font-family="Liberation Sans, Arial" font-size="8.2" font-weight="bold" fill="#334155">Anchor DID / Revoke</text>
+
+        <line x1="635" y1="238" x2="635" y2="210" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arrowTeal)"/>
+        <text x="627" y="226" text-anchor="end" font-family="Liberation Sans, Arial" font-size="8.2" font-weight="bold" fill="#0f766e">Sync Public Keys</text>
+      </svg>
+      <figcaption>
+        <strong>Figure 1: OpenSkill-VC Four-Layer Hybrid Architecture.</strong> Existing government registries (BMET, NSDA, TTCs) issue W3C Verifiable Credentials via MOSIP Inji Certify without migrating legacy databases. Only institutional DIDs, ECC public keys, and revocation bitstrings sit on the permissioned blockchain Trust Registry, ensuring strict compliance with data-minimization rules.
+      </figcaption>
+    </figure>
+
+    <h3>4.1 Cryptographic Workflow, Offline Verification, and Threat Analysis</h3>
+    <p>
+      Figure 2 illustrates the operational lifecycle from skill assessment to offline overseas verification. During issuance, a TTC or NSDA registrar exports a certified candidate batch (e.g., via signed Excel/API upload modeled on IIIT-B's minimal-disruption workflow [18]) to an institutional Inji Certify node. The node signs a W3C VC JSON-LD / SD-JWT payload containing skill trade code, assessment center ID, date, and salted holder binding using the issuer's registered ECC key. For rural trainees lacking smartphones, the same compact CBOR/COSE-encoded payload is printed as a high-density QR code on a laminated paper credential card.
+    </p>
+
+    <!-- FIGURE 2 SVG -->
+    <figure>
+      <svg viewBox="0 0 760 215" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="End-to-End Issuance and Offline Verification Sequence">
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f2942"/>
+          </marker>
+        </defs>
+        <rect x="4" y="4" width="752" height="207" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+
+        <!-- Step boxes -->
+        <rect x="18" y="22" width="162" height="170" rx="5" fill="#f8fafc" stroke="#0f2942" stroke-width="1.2"/>
+        <circle cx="36" cy="40" r="10" fill="#0f2942"/>
+        <text x="36" y="44" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="9.5" font-weight="bold" fill="#fff">1</text>
+        <text x="52" y="44" font-family="Liberation Sans, Arial" font-size="9.5" font-weight="bold" fill="#0f2942">Governance Setup</text>
+        <text x="28" y="68" font-family="Liberation Sans, Arial" font-size="8.6" fill="#334155">- BMET/NSDA authorizes</text>
+        <text x="28" y="82" font-family="Liberation Sans, Arial" font-size="8.6" fill="#334155">  Kishoreganj TTC DID.</text>
+        <text x="28" y="100" font-family="Liberation Sans, Arial" font-size="8.6" fill="#334155">- Smart contract stores</text>
+        <text x="28" y="114" font-family="Liberation Sans, Arial" font-size="8.6" fill="#334155">  issuer ECC public key</text>
+        <text x="28" y="128" font-family="Liberation Sans, Arial" font-size="8.6" fill="#334155">  &amp; revocation status root.</text>
+        <text x="28" y="150" font-family="Liberation Sans, Arial" font-size="8.4" font-weight="bold" fill="#0f766e">No PII on blockchain.</text>
+
+        <line x1="180" y1="106" x2="202" y2="106" stroke="#0f2942" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+        <rect x="204" y="22" width="168" height="170" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.2"/>
+        <circle cx="222" cy="40" r="10" fill="#0f766e"/>
+        <text x="222" y="44" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="9.5" font-weight="bold" fill="#fff">2</text>
+        <text x="238" y="44" font-family="Liberation Sans, Arial" font-size="9.5" font-weight="bold" fill="#0f766e">VC + QR Issuance</text>
+        <text x="214" y="68" font-family="Liberation Sans, Arial" font-size="8.6" fill="#334155">- Trainee passes trade test.</text>
+        <text x="214" y="86" font-family="Liberation Sans, Arial" font-size="8.6" fill="#334155">- Inji Certify signs W3C</text>
+        <text x="214" y="100" font-family="Liberation Sans, Arial" font-size="8.6" fill="#334155">  VC + SD-JWT / ZKP claims.</text>
+        <text x="214" y="118" font-family="Liberation Sans, Arial" font-size="8.6" fill="#334155">- Delivered to Inji Wallet</text>
+        <text x="214" y="132" font-family="Liberation Sans, Arial" font-size="8.6" fill="#334155">  AND printed QR card.</text>
+        <text x="214" y="154" font-family="Liberation Sans, Arial" font-size="8.4" font-weight="bold" fill="#0f2942">Holder owns credential.</text>
+
+        <line x1="372" y1="106" x2="394" y2="106" stroke="#0f2942" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+        <rect x="396" y="22" width="170" height="170" rx="5" fill="#f8fafc" stroke="#0f2942" stroke-width="1.2"/>
+        <circle cx="414" cy="40" r="10" fill="#0f2942"/>
+        <text x="414" y="44" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="9.5" font-weight="bold" fill="#fff">3</text>
+        <text x="430" y="44" font-family="Liberation Sans, Arial" font-size="9.5" font-weight="bold" fill="#0f2942">Offline Verification</text>
+        <text x="406" y="68" font-family="Liberation Sans, Arial" font-size="8.6" fill="#334155">- Verifier scans QR via</text>
+        <text x="406" y="82" font-family="Liberation Sans, Arial" font-size="8.6" fill="#334155">  Inji Verify app.</text>
+        <text x="406" y="100" font-family="Liberation Sans, Arial" font-size="8.6" fill="#334155">- Verifies ECC signature &amp;</text>
+        <text x="406" y="114" font-family="Liberation Sans, Arial" font-size="8.6" fill="#334155">  selective disclosure locally</text>
+        <text x="406" y="128" font-family="Liberation Sans, Arial" font-size="8.6" fill="#334155">  against synced key bundle.</text>
+        <text x="406" y="150" font-family="Liberation Sans, Arial" font-size="8.4" font-weight="bold" fill="#0f766e">Works at 0 Mbps.</text>
+
+        <line x1="566" y1="106" x2="588" y2="106" stroke="#0f2942" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+        <rect x="590" y="22" width="152" height="170" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+        <circle cx="608" cy="40" r="10" fill="#d97706"/>
+        <text x="608" y="44" text-anchor="middle" font-family="Liberation Sans, Arial" font-size="9.5" font-weight="bold" fill="#fff">4</text>
+        <text x="624" y="44" font-family="Liberation Sans, Arial" font-size="9.5" font-weight="bold" fill="#92400e">Revocation &amp; Audit</text>
+        <text x="600" y="68" font-family="Liberation Sans, Arial" font-size="8.6" fill="#334155">- If fraud/key leak occurs,</text>
+        <text x="600" y="82" font-family="Liberation Sans, Arial" font-size="8.6" fill="#334155">  issuer flips revocation</text>
+        <text x="600" y="96" font-family="Liberation Sans, Arial" font-size="8.6" fill="#334155">  bit on Trust Registry.</text>
+        <text x="600" y="114" font-family="Liberation Sans, Arial" font-size="8.6" fill="#334155">- Verifier syncs compact</text>
+        <text x="600" y="128" font-family="Liberation Sans, Arial" font-size="8.6" fill="#334155">  status deltas whenever</text>
+        <text x="600" y="142" font-family="Liberation Sans, Arial" font-size="8.6" fill="#334155">  periodically online.</text>
+      </svg>
+      <figcaption>
+        <strong>Figure 2: End-to-End Issuance, Offline Verification, and Revocation Lifecycle.</strong> Selective disclosure ensures a foreign employer verifies trade competence and certificate validity without exposing raw national ID details or querying central government servers on every check.
+      </figcaption>
+    </figure>
+
+    <p>
+      <strong>Threat Mitigation and Pilot Evaluation Protocol:</strong> Key threat vectors mitigated in the architecture include: (a) <em>Broker Certificate Forgery</em> (blocked because attackers lack the TTC private key anchored in the Trust Registry), (b) <em>Substitute-Candidate Replay</em> (mitigated by cryptographic binding to holder photo digest / passport hash verified selectively at checkpoints), (c) <em>Issuer Key Compromise</em> (mitigated via epoch-based ECC key rotation and smart-contract revocation timestamps), and (d) <em>Correlative Tracking</em> (mitigated via per-presentation derived proofs / SD-JWT). The system will be evaluated both benchmark-wise (offline verification latency target &lt; 2.0 s; 100% rejection across 500 synthetic tampered/revoked payloads; QR decode tolerance under print wear) and empirically in a controlled field study in Kishoreganj with at least 50 migrant trainees and TTC/DEMO staff measuring task completion rate, System Usability Scale (target SUS &ge; 75 in Bangla), and verifier comprehension.
+    </p>
+
+    <!-- ==================== 5. GRANT ALIGNMENT & BUDGET ==================== -->
+    <h2>5. AI4DPI Grant Alignment, Work Packages, and 24-Month Execution Plan</h2>
+    <p>
+      OpenSkill-VC is scoped strictly as a single-track <strong>Track 5 (Verifiable Credentials Use Case)</strong> proposal under the AIT/Gates Foundation AI4DPI University Research Partnerships program (January 2027 to January 2029), integrating all three mandatory Work Packages within a realistic <strong>USD 58,500</strong> budget (58.5% of the USD 100,000 ceiling, with zero fixed-asset purchases and zero institutional overhead).
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 11%;">Phase</th>
+          <th style="width: 14%;">Timeline</th>
+          <th style="width: 39%;">Core Technical &amp; Capacity Activities (WP1, WP2, WP3)</th>
+          <th style="width: 36%;">Measurable Deliverables &amp; Verification</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Phase 1: Inception</strong></td>
+          <td>M1 - M4<br/>(Jan - Apr 2027)</td>
+          <td>Institutional ethics clearance; formal consultations with BMET, NSDA, BCC (BRIDGE), EC NID Wing &amp; Kishoreganj TTC/DEMO; baseline survey (n=150).</td>
+          <td>Inception Assessment Report; ethics approval; Document 5 ministry support &amp; schema alignment note.</td>
+        </tr>
+        <tr>
+          <td><strong>Phase 2: Build &amp; ToT</strong></td>
+          <td>M5 - M12<br/>(May - Dec 2027)</td>
+          <td>Build MOSIP Inji adapter + permissioned blockchain Trust Registry + offline QR card engine; host visiting AIT trainers at KiU for 20-25 trainees; join AIT virtual hackathons &amp; Conference #1.</td>
+          <td>Open-source prototype v1.0 (Apache 2.0/MIT); 20-25 ToT fellows certified; Bangla CC BY 4.0 training kit.</td>
+        </tr>
+        <tr>
+          <td><strong>Phase 3: Audit &amp; Pilot</strong></td>
+          <td>M13 - M21<br/>(Jan - Sep 2028)</td>
+          <td>External cryptographic &amp; privacy audit; KiU Local DPI Hackathon (80-100 participants); deliver 4 Stage 2 workshops (&ge;50 each); execute Kishoreganj TTC field pilot (&ge;50 migrants) &amp; endline evaluation.</td>
+          <td>Security audit report; &ge;200 workshop trainees; anonymized pilot dataset &amp; usability/latency report.</td>
+        </tr>
+        <tr>
+          <td><strong>Phase 4: Handover</strong></td>
+          <td>M22 - M24<br/>(Oct 2028 - Jan 2029)</td>
+          <td>Publish v2.0 + BRIDGE interoperability white paper on AIT portal; Dhaka Stakeholder Policy Demo Workshop; adopt KiU CSE DPI module; present at AIT Conference #2.</td>
+          <td>v2.0 GitHub release; CC BY 4.0 white paper; CSE syllabus approval; technical handover to BMET/NSDA/BCC.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      <strong>Budget Summary (USD 58,500 total; matched 1-to-1 with AIT Budget Template):</strong> WP1 Research &amp; Development accounts for <strong>USD 33,200 (56.8%)</strong> covering Lead and Junior Research Assistants (USD 19,200), Kishoreganj baseline and endline field surveys (USD 3,600), external cryptography and ethics consultants (USD 2,400), 24-month cloud testbed/CI subscriptions without buying hardware (USD 3,600), printed pilot QR cards/consumables (USD 1,200), domestic Kishoreganj-Dhaka stakeholder travel (USD 1,600), communications (USD 600), and pilot participant stipends (USD 1,000). WP2 Capacity Building totals <strong>USD 14,500 (24.8%)</strong> including mandatory hotel/meals for 4 visiting AIT trainers (USD 2,800), 4 local workshops reaching 200+ participants (USD 3,600), curriculum coordination (USD 3,600), printed Bangla guides, cloud sandbox, guest instructor honoraria, and local travel. WP3 Community &amp; Ecosystem Engagement totals <strong>USD 10,800 (18.5%)</strong> supporting the KiU Local Hackathon (USD 2,500), Dhaka Policy Demo Workshop (USD 1,500), 2 AIT regional conferences in Thailand (USD 4,400), virtual hackathon tooling, open white-paper production, and judge honoraria.
+    </p>
+
+    <!-- ==================== 6. ETHICS & GOVERNANCE ==================== -->
+    <h2>6. Ethics, Data Privacy, and Open-Source Governance</h2>
+    <p>
+      Because migrant workers are an economically vulnerable population, OpenSkill-VC embeds strict ethical guardrails: (1) <strong>zero biometric capture</strong> (no face, iris, or fingerprint images are collected) and zero live queries against the Election Commission NID production database during R&amp;D; (2) <strong>informed consent in Bangla</strong> with unconditional withdrawal before any survey or pilot test; (3) <strong>strict off-chain localization</strong> where pseudonymized pilot logs reside AES-256 encrypted inside Bangladesh and are destroyed 6 months post-grant; and (4) <strong>open licensing</strong> using Apache License 2.0 / MIT for software and CC BY 4.0 for white papers and curricula. Prior to subcontract signature, KiU will formally clarify Guideline Section 9.2 (AIT data ownership clause) against Section 3.3 (Open Science and private university raw data retention) so non-sensitive schemas and synthetic benchmarks remain freely publishable while participant privacy is legally preserved.
+    </p>
+
+    <div class="callout warn">
+      <strong>Immediate Next-Step Checklist for Supervisor Review &amp; Portal Readiness:</strong> (1) Confirm Dr. Md. Biplob Hossain as PI and Md. Sabab Zulfiker (or alternate faculty) as Co-PI; (2) Obtain <strong>Document 4 (Evidence of Government Engagement PDF)</strong>, which is mandatory on the live portal (e.g., Kishoreganj TTC, DEMO, DC Office, BMET, or BCC correspondence); (3) Secure Authorized Signer approval (VC/Registrar) on Appendix E and merge Team CVs (&le;3 pages each); (4) Fallback Plan B: if institutional sign-off or Doc 4 cannot be completed before 4:00 PM BD today, retain this specification cleanly as a B.Sc. CSE Final Year Thesis and target an in-country collaboration role with Bangladesh's selected AI4DPI lead university or upcoming ICT Division / UGC calls.
+    </div>
+
+    <!-- ==================== 7. REFERENCES ==================== -->
+    <h2>7. References</h2>
+    <ol class="refs">
+      <li>SANEM &amp; Global Development Network (GDN), "Assessing the Socio-economic Impacts of Digital Public Infrastructure (DPI Pilot Report: Bangladesh)," 2024-2025. URL: <code>https://www.gdn.int/sites/default/files/DPI%20Pilot%20Report.pdf</code> and <code>https://sanemnet.org/assessing-the-socioeconomic-impacts-of-digital-public-infrastructure/</code></li>
+      <li>RMMRU, "Labour Migration from Bangladesh 2023: Achievements and Challenges" (citing BMET district outflow: Kishoreganj 6th, 44,292 workers / 3.39%), July 2024. URL: <code>https://www.rmmru.org/newsite/wp-content/uploads/2024/07/Trends-Report-2023.pdf</code></li>
+      <li>Prothom Alo, "Three of 10 poorest districts see remittance growth" (BBS Poverty Map 2022 &amp; Bangladesh Bank FY25-26 data; Kishoreganj ~USD 465M), 10 Dec 2026. URL: <code>https://en.prothomalo.com/business/local/6grz6remv1</code></li>
+      <li>The Business Standard (TBS), "Govt urged to track whether migrant-focused financial products deliver real benefits" (Kishoreganj recruitment fraud reporting), 9 Dec 2026. URL: <code>https://www.tbsnews.net/bangladesh/migration/govt-urged-track-whether-migrant-focused-financial-products-deliver-real</code></li>
+      <li>The Business Standard (TBS), "Digital recruitment scams: Nightmare of thousands of Bangladeshi migrants," 25 Nov 2025. URL: <code>https://www.tbsnews.net/thoughts/digital-recruitment-scams-nightmare-thousands-bangladeshi-migrants-1294116</code></li>
+      <li>Ami Probashi / BMET Official Services &amp; Certificate Download Portal (passport + CAPTCHA lookup for Emigration Clearance &amp; PDO cards). URL: <code>https://amiprobashi.com/download-cards-certificate</code> and <code>https://amiprobashi.com/airport-immigration</code></li>
+      <li>National Skills Development Authority (NSDA), "National Skills Portal &amp; Certificate Verification," PMO, Bangladesh. URL: <code>https://nsda.gov.bd/</code> and <code>https://www.skillsportal.gov.bd/</code></li>
+      <li>Bangladesh Technical Education Board (BTEB), "CBT Certified Student Lookup Utility." URL: <code>https://btebcbt.gov.bd/Utility/certified_list_anytext</code></li>
+      <li>Bureau of Manpower, Employment and Training (BMET), "Approved Test Centers under Takamol Skills Verification Program (SVP)." URL: <code>https://bmet.gov.bd/</code></li>
+      <li>International Labour Organization (ILO), "Migrant Worker Digital Connectivity and Recruitment Practices," ILO Publications. URL: <code>https://www.ilo.org/media/8071/download</code></li>
+      <li>The Business Standard (TBS), "Govt to launch skill verification programme, expand migrant welfare services" (FY 2026-27 Budget Smart Skill Bank), 11 June 2026. URL: <code>https://www.tbsnews.net/bangladesh/govt-launch-skill-verification-programme-expand-migrant-welfare-services-1460676</code></li>
+      <li>Prothom Alo, "Probashi Card announced in FY 2026-27 Budget," 11 June 2026. URL: <code>https://en.prothomalo.com/business/4b12vp9x5i</code></li>
+      <li>Biometric Update, "Bangladesh approves $750M unified digital ID and wallet program (BRIDGE)," 9 Dec 2026. URL: <code>https://www.biometricupdate.com/202612/bangladesh-approves-750m-unified-digital-id-and-wallet-program</code></li>
+      <li>New Age, "Tk 9,193cr digital identity project raises duplication concerns" (BCC implementing agency &amp; National Data Governance Authority), 8 Dec 2026. URL: <code>https://www.newagebd.net/post/country/325903/tk-9193cr-digital-identity-project-raises-duplication-concerns</code></li>
+      <li>ShikkhaChain Authors, "ShikkhaChain: A Blockchain-Based Academic Credential Verification System in Bangladesh," arXiv:2508.05334, Aug/Oct 2025. URL: <code>https://arxiv.org/abs/2508.05334</code></li>
+      <li>Verifi-Chain Authors, "Verifi-Chain: Blockchain Academic Certificate Verification," arXiv:2307.05797v1, July 2023. URL: <code>https://arxiv.org/html/2307.05797v1</code></li>
+      <li>Daffodil International University (DIU), "Successful Implementation of Certificate Verification through Blockchain Technology (with a2i support)," 25 Jul 2018. URL: <code>https://news.daffodilvarsity.edu.bd/news/successful-implementation-of-certificate-verification-through-block-chain-technology-at-daffodil-international-university</code></li>
+      <li>MOSIP, "Verifiable Credentials in Action: How IIIT-Bangalore Used VCs to Digitise Academic Records via MOSIP Inji," 8 Sep 2025. URL: <code>https://www.mosip.io/mosip16.9/verifiable-credentials-in-action-how-iiit-bangalore-used-vcs-to-digitise-academic-records</code></li>
+      <li>Dr. Md. Biplob Hossain, Faculty Profile &amp; Publication Record (Okayama Univ. PhD 2025, Springer MobiSec 2024/2026, IEEE CANDARW 2023), Dept. of CSE, Kishoreganj University. URL: <code>https://cse.kiu.ac.bd/viewprofile/20</code></li>
+    </ol>
+  </div>
+</body>
+</html>
